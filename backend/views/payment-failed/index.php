@@ -33,7 +33,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 "format" => "raw",
                 'value' => function ($model) {
 
-                        return Html::a($model->payment_uuid, \yii\helpers\Url::to(['payment/view', 'id' => $model->payment_uuid]), [
+                        return Html::a(Html::encode($model->payment_uuid), \yii\helpers\Url::to(['payment/view', 'id' => $model->payment_uuid]), [
                             "target" => "_blank"
                         ]);
                 }
@@ -43,7 +43,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 'attribute' => 'order_uuid',
                 "format" => "raw",
                 'value' => function ($model) {
-                   return Html::a($model->order_uuid, \yii\helpers\Url::to(['order/view', 'id' => $model->order_uuid]), [
+                   return Html::a(Html::encode($model->order_uuid), \yii\helpers\Url::to(['order/view', 'id' => $model->order_uuid]), [
                            "target" => "_blank"
                    ]);
                 }

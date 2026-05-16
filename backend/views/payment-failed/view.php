@@ -42,7 +42,7 @@ function isSerialized($data) {
                 "format" => "raw",
                 'value' => function ($model) {
 
-                    return Html::a($model->payment_uuid, \yii\helpers\Url::to(['payment/view', 'id' => $model->payment_uuid]), [
+                    return Html::a(Html::encode($model->payment_uuid), \yii\helpers\Url::to(['payment/view', 'id' => $model->payment_uuid]), [
                         "target" => "_blank"
                     ]);
                 }
@@ -52,7 +52,7 @@ function isSerialized($data) {
                 'attribute' => 'order_uuid',
                 "format" => "raw",
                 'value' => function ($model) {
-                    return Html::a($model->order_uuid, \yii\helpers\Url::to(['order/view', 'id' => $model->order_uuid]), [
+                    return Html::a(Html::encode($model->order_uuid), \yii\helpers\Url::to(['order/view', 'id' => $model->order_uuid]), [
                         "target" => "_blank"
                     ]);
                 }
@@ -63,7 +63,7 @@ function isSerialized($data) {
                 "format" => "raw",
                 'value' => function ($model) {
                     if($model->restaurant) {
-                        return Html::a($model->restaurant->name, \yii\helpers\Url::to(['restaurant/view', 'id' => $model->order->restaurant_uuid]), [
+                        return Html::a(Html::encode($model->restaurant->name), \yii\helpers\Url::to(['restaurant/view', 'id' => $model->order->restaurant_uuid]), [
                             "target" => "_blank"
                         ]);
                     }
